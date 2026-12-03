@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Standard record with valid date and positive price calculates total_amount,record retained and total_amount calculated correctly,pass,Verified in clean output file
+T02,Missing or empty input,Record with missing or zero unit_price is excluded and quarantined,Record quarantined and logged with reason ,pass,Record found in quality log under missing price
+T03,Constraint violation,Record with invalid date format is caught and quarantined,Strict date parsing failed gracefully and moved row to quarantine,pass,Record found in quality log under invalid date
