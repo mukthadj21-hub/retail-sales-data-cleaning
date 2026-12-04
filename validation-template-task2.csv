@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Sales: 200.0, Profit: 80.0, Margin: 40.0%","Sales: 200, Profit: 80, Margin: 40.0%",PASS,"Calculated net sales, profit, and margin correctly"
+T02,Missing or empty input,Margin: N/A,Margin: N/A,PASS,Handled zero net sales safely without ZeroDivisionError
+T03,Constraint violation,"Sales: 0.0, Profit: 0.0","Sales: 0.0, Profit: 0.0",PASS,Returned items excluded from revenue and profit per KPI rule

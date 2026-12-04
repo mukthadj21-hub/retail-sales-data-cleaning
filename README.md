@@ -21,3 +21,36 @@ Setup and Assumptions:
 - Tools used: Python 3 and Pandas in Jupyter Notebook.
 - Reproducibility: Run all notebook cells from top to bottom.
 - Business rule: Corrupted dates and bad prices were quarantined instead of guessed to protect financial reporting integrity.
+
+
+
+# Retail Profitability & Sales Margin Analysis (Task 2)
+
+## 1. Project Overview
+This analysis computes Net Sales, Cost, Gross Profit, Gross Margin %, and Regional Return Rates using validated retail sales transactions (`retail-sales-clean.csv`). The objective is to identify product category profitability and regional return variations while enforcing business KPI constraints.
+
+## 2. Business Logic & Implementation Rules
+* **Exclusion of Returns:** Orders marked as returned (`returned == 1`) are strictly excluded from Net Sales, Total Cost, and Gross Profit calculations, as refunded transactions generate no realized business revenue.
+* **Financial Metric Formulas:**
+  * $\text{Net Sales} = \text{quantity} \times \text{unit\_price}$
+  * $\text{Total Cost} = \text{quantity} \times \text{unit\_cost}$
+  * $\text{Gross Profit} = \text{Net Sales} - \text{Total Cost}$
+  * $\text{Gross Margin \%} = (\text{Gross Profit} / \text{Net Sales}) \times 100$
+* **Zero Denominator Handling:** Guarded against division-by-zero errors when Net Sales equals zero by assigning `N/A`.
+* **Standardization:** Resolved categorical casing inconsistencies across `category` and `region` (e.g., standardizing `Home` and `home`) to ensure accurate aggregation.
+
+## 3. Key Numerical Findings
+1. **Top Revenue & Profit Driver:** The **Home** category delivered the highest net sales ($190,450.00) and the highest profitability margin (**36.02%**, generating $68,606.18 in gross profit).
+2. **Stable Cross-Category Margins:** The store achieved an overall gross margin of **34.99%** on total net sales of **$699,180.00**. Margin performance across all four categories remained tightly clustered between **33.91%** (Office) and **36.02%** (Home).
+3. **Geographic Return Disparities:** The overall return rate across all 483 clean transactions was **8.07%** (39 returned orders). However, regional rates varied considerably, with the **South** recording the highest return frequency (**9.73%**) and the **West** achieving the lowest (**6.54%**).
+
+## 4. Quality & Validation Summary
+All three predefined validation test cases (`validation-template-task2.csv`) achieved a **100% PASS** rate:
+* **T01 (Normal Input):** Verified standard arithmetic for Net Sales, Profit, and Margin.
+* **T02 (Missing/Empty Input):** Handled zero net sales edge cases safely with `N/A` without script crashes.
+* **T03 (Constraint Violation):** Confirmed returned orders (`returned == 1`) contribute $0.0 to Net Sales and Profit.
+
+## 5. Assumptions and Limitations
+* **Synthetic Cost Structure:** Assumes supplier unit costs remained constant per order and does not account for bulk shipping discounts, restocking fees, or regional tax differences.
+* **Return Processing Timing:** Assumes returns occurred within the same accounting cycle and treats returned inventory as zero-revenue with zero lost product cost.
+*
