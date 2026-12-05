@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"South Return Rate: 9.73%, Orders: 113",South Return Rate: 9.73%,PASS,Slicer filter reconciles exactly with Task 2 South regional benchmark (9.73%)
+T02,Missing or empty input,"Baseline reset: Sales $699,180.00, Margin 34.99%","Sales: $699,180.00, Margin: 34.99%, Return Rate: 8.07%",PASS,Reset restores baseline totals; DIVIDE alternate zero handles missing rows safely
+T03,Constraint violation,Returned orders excluded from Sales and Gross Profit,"Net Sales: $699,180.00, Gross Profit: $244,662.88",PASS,CALCULATE filter 'returned = 0' strictly prevents returned items from inflating revenue totals
